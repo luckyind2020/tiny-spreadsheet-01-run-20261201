@@ -7,7 +7,7 @@ const U=v=>N(v)?v:v==null?0:K(v)?v:typeof v=='boolean'?+v:(m=>m?m[2]?+m[1]/100:+
 const S=v=>typeof v=='string'?v:v==null?'':K(v)?v:typeof v=='boolean'?v?'TRUE':'FALSE':''+ +v.toPrecision(15);
 const B=v=>typeof v=='boolean'?v:K(v)?v:v==null?false:N(v)?v!==0:({TRUE:1,FALSE:0})[v.toUpperCase()]??Y(v1);
 const R=v=>N(v)?0:typeof v=='string'?1:2;
-const C=(a,b)=>{if(a==null)a=N(b)?0:typeof b=='string'?'':false;if(b==null)b=N(a)?0:typeof a=='string'?'':false;a=typeof a=='string'?a.toLowerCase():a;b=typeof b=='string'?b.toLowerCase():b;const x=R(a),y=R(b);return x-y||(a<b?-1:a>b?1:0)};
+const C=(a,b)=>{if(a==null)a=N(b)?0:R(b)==1?'':false;if(b==null)b=N(a)?0:R(a)==1?'':false;a=typeof a=='string'?a.toLowerCase():a;b=typeof b=='string'?b.toLowerCase():b;const x=R(a),y=R(b);return x-y||(a<b?-1:a>b?1:0)};
 const L=(v,l,t)=>{let f=-1;for(let k=0;k<l.length;k++){const x=l[k];if(x==null||K(x)||R(x)!==R(v))continue;const o=C(x,v);if(o==0||t*o<0){if(!t)return k;f=k}else if(t)break}return f};
 const RX=/\s*(?:(\d+\.?\d*)|("(?:[^"]|"")*")|(\$?[A-Z]\$?\d+(?::\$?[A-Z]\$?\d+)?)|([A-Za-z_][A-Za-z0-9_.]*)|(<>|<=|>=|[-+*/^&=<>%(),]))/g;
 const CV=w=>[w.charCodeAt(0)-64,+w.slice(1)];
@@ -20,7 +20,7 @@ if(t[4]){const w=t[4].toUpperCase();if(!is('('))return()=>({TRUE:true,FALSE:fals
 const e=pe(0);ex(')');return e};
 const un=()=>{if(is('-')||is('+')){const o=q[i++][5],a=un();return()=>{const v=a(),x=U(v);return o=='+'?v:K(x)?x:-x||0}}return pr()};
 const pc=()=>{let a=un();while(is('%')){i++;const b=a;a=()=>{const x=U(b());return K(x)?x:x/100}}return a};
-const LV=['=<><=>=','&','+-','*/','^'];
+const LV=['<=<>=>','&','+-','*/','^'];
 const pe=d=>{let a=d==4?pc():pe(d+1);while(LV[d].includes(q[i]?.[5])){const o=q[i++][5],l=a,r=d==4?pc():pe(d+1);a=()=>BI(o,l(),r())}return a};
 const t=pe(0);if(q[i])throw 0;return[t,D]}
 let X;
@@ -55,7 +55,7 @@ const BI=(o,a,b)=>{
 if(o=='&'){const s=S(a),t=K(s)?s:S(b);return K(t)?t:s+t}
 if(!'+-*/^'.includes(o)){if(K(a))return a;if(K(b))return b;const r=C(a,b);return o=='='?r==0:o=='<>'?r!=0:o=='<'?r<0:o=='>'?r>0:o=='<='?r<=0:r>=0}
 const x=U(a);if(K(x))return x;const y=U(b);if(K(y))return y;
-if('+-*'.includes(o))return A(o=='+'?x+y:o=='-'?x-y:x*y);
+if(o<'/')return A(o=='+'?x+y:o=='-'?x-y:x*y);
 if(o=='/')return y==0?Y(v2):A(x/y);
 if(!x)return y==0?Y(v5):y<0?Y(v2):0;
 const p=x**y;return p!=p?Y(v5):A(p)};
