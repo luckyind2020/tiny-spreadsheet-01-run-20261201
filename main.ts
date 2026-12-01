@@ -53,9 +53,9 @@ MONTH:a=>J(a,1),
 DAY:a=>J(a,2)};
 const BI=(o,a,b)=>{
 if(o=='&'){const s=S(a),t=K(s)?s:S(b);return K(t)?t:s+t}
-if(!'+-*/^'.includes(o)){if(K(a))return a;if(K(b))return b;const r=C(a,b);return eval('r'+(o=='<>'?'!=':o=='='?'==':o)+'0')}
+if(!'+-*/^'.includes(o)){if(K(a))return a;if(K(b))return b;const r=C(a,b);return o=='='?r==0:o=='<>'?r!=0:o=='<'?r<0:o=='>'?r>0:o=='<='?r<=0:r>=0}
 const x=U(a);if(K(x))return x;const y=U(b);if(K(y))return y;
-if('+-*'.includes(o))return A(eval(x+' '+o+' '+y));
+if('+-*'.includes(o))return A(o=='+'?x+y:o=='-'?x-y:x*y);
 if(o=='/')return y==0?Y(v2):A(x/y);
 if(!x)return y==0?Y(v5):y<0?Y(v2):0;
 const p=x**y;return p!=p?Y(v5):A(p)};
